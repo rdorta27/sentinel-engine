@@ -234,6 +234,29 @@ What the team did not build, and why. Each row cites its evidence (REQ-0030, REQ
 | Policy retrieval | Read the dispute policy from the documents of the bank | The policy stays in code. The sources disagree and we have no bank document. | [policy sources](docs/rationale/policy-sources.md); the plan for the measure is in [metrics](docs/build/metrics.md) |
 | Handoff routing | Send a handoff to an advisor with the right language and specialty | Not started. The demo has one advisor view. | [REQ-0046](docs/requirements/frontend-backend.md#req-0046) |
 
+## My role
+
+Sentinel started as a hackathon project by a team of three, with one owner for each area:
+
+- **AI, architecture and ML (me):** the conversation loop, the policy engine, the router, the structured logs and the evaluation harness. I wrote the acceptance rules of each measurement before the run, and I reviewed what was still pending across the team.
+- **Data and data analysis (a teammate):** the Delta medallion pipeline and the evaluation metrics in `evidence/`.
+- **Full-stack (a teammate):** the chat page, the session, privacy masking and, with me, the tool contracts.
+
+## Decisions I made
+
+- **The model labels the intent; code decides.** The model writes only the turns that do not decide. Policy, confirmation and handoff always use code and templates. [024](docs/build/decisions/024-model-wording.md)
+- **Choose the router by measurement, with the rules fixed before the run.** The verdict served `router_v2`, not `router_v3`: v3 had higher accuracy but failed the unsafe-wording gate (4/93) and the subtype gate. [016](docs/build/decisions/016-router-models.md), [018](docs/build/decisions/018-evaluation-acceptance.md#result-v8-added-2026-10-05)
+- **Fraud and high-amount handoffs use thresholds in configuration, per country and currency.** The fraud score never goes to the model. [010](docs/build/decisions/010-fraud-handoff-rule.md), [011](docs/build/decisions/011-high-amount-threshold.md)
+- **Keep the learned charge selector off.** It failed its serving rule, so the demo uses the rules. [025](docs/build/decisions/025-charge-selector.md)
+
+## How it was built
+
+I wrote my part of the code with AI coding agents (Claude Code and Grok). I directed the work and led the review, and I own the design, the policy rules and the evaluation.
+
+## Status
+
+Prototype, under construction; there is no public demo. All numbers are **simulation** on synthetic data and team-written cases: intent accuracy 0.69 (baseline) → 0.82 (`router_v2`) on 308 sealed cases; 0/42 unsafe outcomes in the adversarial suite. Zero unsafe outcomes on a small set does not prove zero risk.
+
 ## Team and rules
 
 - **No secrets and no data in the repository.** The repository is public. Credentials go in `.env` (gitignored). Teammates share them by direct message.
