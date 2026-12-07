@@ -165,7 +165,7 @@
     },
     "records": 888,
     "simulated": true,
-    "source": "/tmp/opencode/eval-final-var/turns.jsonl",
+    "source": "eval-final-var/turns.jsonl",
     "turns": 256
   }
 }

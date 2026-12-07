@@ -1,4 +1,4 @@
-# Country monitoring /tmp/opencode/eval-final-var/turns.jsonl
+# Country monitoring eval-final-var/turns.jsonl
 
 Workload: 256 turns in 888 records, 2026-10-03T14:17:11.673148+00:00 to 2026-10-03T14:17:23.913261+00:00 (simulated).
 
